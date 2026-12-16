@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akira Ransomware: Threat Intelligence Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--surface:#fff;--ink:#101828;--muted:#475467;--line:#d5dbe4;--alert:#b42318;--alert-soft:#fde8e6;--teal:#0f766e;--teal-soft:#dcf3ef;--amber:#a15c07;--amber-soft:#fcefd5;
+--serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1420;--surface:#161e2e;--ink:#eaeef5;--muted:#a3afc2;--line:#2a3447;--alert:#ff8a7a;--alert-soft:#3a1c1a;--teal:#5fd4c6;--teal-soft:#10302d;--amber:#f2b95c;--amber-soft:#34270f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1420;--surface:#161e2e;--ink:#eaeef5;--muted:#a3afc2;--line:#2a3447;--alert:#ff8a7a;--alert-soft:#3a1c1a;--teal:#5fd4c6;--teal-soft:#10302d;--amber:#f2b95c;--amber-soft:#34270f;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--serif)}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--alert);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);font:600 14px var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:14px;padding-bottom:14px;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--alert)}
+nav b{color:var(--ink);margin-right:auto}
+header.hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font:600 13px var(--sans);background:var(--alert-soft);color:var(--alert);padding:4px 10px;border-radius:4px}
+h1{font:600 clamp(2.4rem,7vw,4.6rem)/1.05 var(--serif);letter-spacing:-.02em;margin:18px 0 18px;max-width:14ch}
+.lede{font-size:1.25rem;max-width:34em;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:40px;border:1px solid var(--line);background:var(--surface)}
+.facts div{padding:18px 20px;border-right:1px solid var(--line);font:400 15px/1.4 var(--sans);color:var(--muted)}
+.facts div:last-child{border-right:0}
+.facts strong{display:block;font:600 1.5rem var(--serif);color:var(--ink);margin-bottom:4px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(1.6rem,4vw,2.3rem)/1.15 var(--serif);margin:0 0 14px;letter-spacing:-.01em}
+h3{font:700 1rem var(--sans);margin:0 0 6px}
+p{max-width:40em;margin:0 0 1em}
+.note{font:400 14px/1.5 var(--sans);color:var(--muted);max-width:44em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);padding:16px 18px;font:400 15px/1.55 var(--sans)}
+.box.r{border-left-color:var(--alert)}
+/* kill chain */
+.chain{display:flex;gap:0;margin:24px 0 0;overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+.chain button{flex:1 0 140px;font:600 14px var(--sans);text-align:left;padding:16px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chain button:last-child{border-right:0}
+.chain button small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+.chain button[aria-selected="true"]{background:var(--alert);color:#fff}
+.chain button[aria-selected="true"] small{color:#fff}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:0;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;font:400 15px/1.55 var(--sans)}
+.panel h3{color:var(--alert)}
+/* tables */
+.scroll{overflow-x:auto;margin-top:18px;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font:400 15px/1.5 var(--sans)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font:600 12.5px var(--sans)}
+.High,.p1{background:var(--alert-soft);color:var(--alert)}
+.Medium,.p2{background:var(--amber-soft);color:var(--amber)}
+.p3{background:var(--teal-soft);color:var(--teal)}
+/* timeline */
+.tl{list-style:none;margin:24px 0 0;padding:0 0 0 22px;border-left:2px solid var(--line);font:400 15px/1.5 var(--sans)}
+.tl li{position:relative;padding:0 0 22px 18px}
+.tl li::before{content:"";position:absolute;left:-30px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--alert);border:2px solid var(--bg)}
+.tl b{display:block;font:600 1.1rem var(--serif)}
+/* filter */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.filters button{font:600 14px var(--sans);padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ol.refs{font:400 14.5px/1.55 var(--sans);padding-left:20px;max-width:50em}
+ol.refs li{margin-bottom:8px;overflow-wrap:anywhere}
+footer{padding:36px 0 56px;font:400 14px/1.5 var(--sans);color:var(--muted)}
+@media (max-width:600px){body{font-size:17px}header.hero{padding-top:44px}.facts div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>Akira report</b><a href="#summary">Summary</a><a href="#chain">Attack chain</a><a href="#timeline">Timeline</a><a href="#risks">Risks</a><a href="#sources">Sources</a><a href="#actions">Recommendations</a><a href="#plan">Plan</a><a href="#gaps">Open items</a><a href="#refs">References</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="tag">TLP:CLEAR · open-source intelligence</span>
+<h1>Akira ransomware: what defenders need to know</h1>
+<p class="lede">A threat intelligence report built from government advisories and trade reporting. It grades the sources, maps the attack chain, and ranks the defenses that matter most.</p>
+<div class="facts">
+<div><strong>13 Nov 2025</strong>Joint CISA/FBI advisory AA24-109A updated</div>
+<div><strong>≈ $244M</strong>Proceeds claimed by Akira actors by late Sept 2025, per CISA. A dated, actor-claimed figure, not a 2026 total</div>
+<div><strong>Windows + ESXi</strong>Encryptors for desktops, servers and virtual machines</div>
+</div>
+<p class="note" style="margin-top:18px">Cybersecurity Diploma integrated project · Report date 27 November 2026 · Team: [names]<br><b>Draft.</b> ATT&amp;CK technique IDs, the IOC correlation table and the claim log are still pending. See <a href="#gaps">Open items</a>.</p>
+</div></header>
+
+<main>
+<section id="summary"><div class="wrap">
+<h2>Executive summary</h2>
+<p>Akira is a ransomware-as-a-service operation active since 2023. Affiliates break into a network, steal data, then encrypt systems and demand payment twice: once for decryption and once for not leaking the stolen files.</p>
+<p>US and international agencies updated their joint advisory in November 2025 and warned of an imminent threat to critical infrastructure. Our assessment is that the most effective defenses are ordinary and affordable: strong multi-factor authentication on remote access, fast patching of internet-facing systems, protected backups, and monitoring for credential theft and large outbound transfers.</p>
+<div class="cols">
+<div class="box"><h3>Problem</h3>Threat reports vary widely in quality. Teams need one verified, prioritized picture.</div>
+<div class="box"><h3>Method</h3>Intelligence cycle, Admiralty source grading, MITRE ATT&amp;CK mapping, TLP handling.</div>
+<div class="box"><h3>Outcome</h3>A source-graded threat profile, ranked recommendations and a phased remediation plan.</div>
+</div>
+<h2 style="margin-top:44px">Background</h2>
+<p><b>Ransomware-as-a-service.</b> Developers run the malware and leak site. Affiliates carry out the intrusions, so techniques differ between incidents. Defenders should track behaviors, not one fixed toolset.</p>
+<p><b>Double extortion.</b> Data is stolen before encryption. Good backups do not remove the risk of publication, regulatory exposure or customer harm.</p>
+<p><b>Hypervisor targeting.</b> One ESXi host can run dozens of servers, so encrypting it causes an outage far larger than one infected workstation.</p>
+<h3 style="margin-top:28px">Scope and limits</h3>
+<div class="cols">
+<div class="box"><h3>In scope</h3>Public reporting from 2023 to date: tactics, techniques, procedures, published indicators and defensive controls.</div>
+<div class="box r"><h3>Out of scope</h3>Contacting actors, visiting leak sites, running malware, private feeds, attributing actors to people or states.</div>
+<div class="box r"><h3>Limitations</h3>Open sources lag live activity. Indicators expire fast. Ransom totals and leak-site counts are claims, not audited figures.</div>
+</div>
+</div></section>
+
+<section id="chain"><div class="wrap">
+<h2>The attack chain, stage by stage</h2>
+<p>Select a stage to see what attackers are reported to do and where defenders can stop them. Behaviors outlast indicators such as IP addresses, so detections should target these stages.</p>
+<div class="chain" role="tablist" aria-label="Attack stages" id="tabs"></div>
+<div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+<p class="note" style="margin-top:12px">Stage descriptions summarize commonly reported behavior. Teams should confirm each against the advisory’s own ATT&amp;CK tables and add technique IDs.</p>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+<h2>Timeline</h2>
+<ol class="tl">
+<li><b>2023</b>Akira first observed. Early encryptor written in C++, files renamed with the .akira extension.</li>
+<li><b>August 2023</b>Some attacks begin using the “Megazord” variant. A Linux variant for VMware ESXi is also reported.</li>
+<li><b>18 April 2024</b>CISA, FBI and partners publish advisory AA24-109A.</li>
+<li><b>Late September 2025</b>CISA cites about $244.17 million in claimed proceeds.</li>
+<li><b>13 November 2025</b>Advisory updated with new tactics, indicators and detection guidance. It highlights risk to critical infrastructure.</li>
+<li><b>12 August 2026</b>Huntress reports one Akira incident in which an affiliate used Safe Mode with Networking to impair endpoint protection. The encryptor failed in that case. Treated here as a single observation.</li>
+</ol>
+</div></section>
+
+<section id="risks"><div class="wrap">
+<h2>Threats, risks and impact</h2>
+<p>Likelihood ratings are our analytic judgments for an assumed mid-sized organization with a Windows domain, VPN access and virtualized servers. They are not measured probabilities, and the rating criteria are still to be defined.</p>
+<div class="scroll"><table>
+<tr><th>Scenario</th><th>Likelihood</th><th>Impact</th></tr>
+<tr><td>VPN compromise with stolen or guessed credentials, no MFA</td><td><span class="pill High">High</span></td><td>Network foothold, full intrusion chain</td></tr>
+<tr><td>Exploitation of unpatched edge or backup software</td><td><span class="pill High">High</span></td><td>Initial access or privilege escalation</td></tr>
+<tr><td>Mass data theft followed by leak threat</td><td><span class="pill High">High</span></td><td>Fines, reputational damage</td></tr>
+<tr><td>Hypervisor encryption</td><td><span class="pill Medium">Medium</span></td><td>Prolonged multi-system outage</td></tr>
+<tr><td>Backup destruction</td><td><span class="pill Medium">Medium</span></td><td>No recovery without paying</td></tr>
+</table></div>
+<h3 style="margin-top:30px">Gaps this threat exposes</h3>
+<p>Remote access without strong MFA. Slow patching of edge and backup software. Flat networks. Reused passwords and excess admin rights. Weak outbound monitoring. Backups reachable from the domain. No rehearsed ransomware playbook.</p>
+</div></section>
+
+<section id="sources"><div class="wrap">
+<h2>How we graded the sources</h2>
+<p>Reliability uses the Admiralty scale from A (completely reliable) to F (cannot be judged). Government advisories are our primary evidence. Secondary articles mostly repeat them.</p>
+<div class="scroll"><table>
+<tr><th>Source</th><th>Type</th><th>Grade</th><th>Use</th></tr>
+<tr><td>CISA/FBI/HHS advisory AA24-109A, updated Nov 2025</td><td>Government advisory</td><td>A</td><td>Primary evidence for history, tactics, indicators</td></tr>
+<tr><td>CISA alert on the November 2025 update</td><td>Government alert</td><td>A</td><td>Confirms scope of the update</td></tr>
+<tr><td>CISA #StopRansomware index</td><td>Government</td><td>A</td><td>Context among other advisories</td></tr>
+<tr><td>TechTarget HealthTech Security</td><td>Trade press</td><td>B</td><td>Reports the $244.17M figure attributed to CISA</td></tr>
+<tr><td>IDTechWire</td><td>Trade press</td><td>C</td><td>“FBI top five” claim needs a primary source</td></tr>
+<tr><td>ISC2 forum, WaterISAC</td><td>Community</td><td>C</td><td>Re-distribution only, no independent value</td></tr>
+<tr><td>Huntress, “Akira Hits Safe Mode” (12 Aug 2026)</td><td>Vendor incident report</td><td>B (provisional)</td><td>Direct observation of one incident, not evidence of prevalence</td></tr>
+</table></div>
+<h3 style="margin-top:30px">Assessments</h3>
+<div class="cols">
+<div class="box"><h3>High confidence through 2025</h3>CISA documents Akira activity and claimed proceeds through late September 2025. Huntress describes one incident in August 2026, which does not show overall prevalence.</div>
+<div class="box"><h3>Moderate confidence</h3>Reports describe both single-factor VPN access and exploitation of known vulnerabilities, so both paths deserve controls. We cannot say which dominates. That multiple variants broaden impact is an inference.</div>
+<div class="box r"><h3>Low to moderate (hypothesis)</h3>Public victim and revenue figures may understate the true scale if some incidents go unreported. The sources reviewed do not quantify this.</div>
+</div>
+</div></section>
+
+<section id="actions"><div class="wrap">
+<h2>Recommendations</h2>
+<p>Ranked by how much risk each action removes for the effort. Filter by priority.</p>
+<div class="filters" id="filters">
+<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="1">Critical</button><button aria-pressed="false" data-f="2">High</button><button aria-pressed="false" data-f="3">Medium</button>
+</div>
+<div class="scroll"><table id="rec"><tr><th>Priority</th><th>Action</th><th>Why</th></tr></table></div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<h2>Remediation plan</h2>
+<div class="scroll"><table>
+<tr><th>Phase</th><th>Actions</th><th>Owner</th><th>Timeframe</th></tr>
+<tr><td>Immediate</td><td>MFA on remote access. Emergency patching of edge and backup systems. Test backup restores.</td><td>IT Operations, Security Lead</td><td>0–30 days</td></tr>
+<tr><td>Short term</td><td>EDR coverage and detections. Outbound monitoring. Hypervisor hardening. Load current indicators.</td><td>SOC, Infrastructure</td><td>30–90 days</td></tr>
+<tr><td>Medium term</td><td>Network segmentation. Privileged access management. Credential hygiene campaign.</td><td>Network Architect, IAM</td><td>3–9 months</td></tr>
+<tr><td>Ongoing</td><td>Ransomware tabletop exercises. Quarterly review of advisory updates.</td><td>CISO, Incident Response Lead</td><td>Every 3–6 months</td></tr>
+</table></div>
+<p class="note" style="margin-top:14px">Success metrics: share of remote accounts with MFA, time to patch known exploited vulnerabilities, backup restore success rate, time to detect and contain a simulated intrusion.</p>
+<h3 style="margin-top:30px">Conclusion and future work</h3>
+<p>Public government reporting gives defenders enough to prioritize well. Behaviors outlast indicators, and grading sources makes conclusions easier to defend. Next steps: track advisory updates, test detections in a lab, compare Akira with other #StopRansomware subjects, and add sector-specific victim analysis.</p>
+</div></section>
+
+<section id="gaps"><div class="wrap">
+<h2>Open items before submission</h2>
+<p>This is a draft. These items must be completed before the analysis is presented as final.</p>
+<ul style="max-width:44em;font:400 15px/1.6 var(--sans);padding-left:20px">
+<li>Complete the claim log: claim, source, location, reliability, credibility, corroboration, confidence.</li>
+<li>Finish the ATT&amp;CK table with exact technique IDs, framework version, evidence, and whether each entry is observed or inferred.</li>
+<li>Add the deduplicated IOC table with release, type, collection date and expiry assumptions. Handle IOC files as text only.</li>
+<li>Add team names and roles, lab setup, screenshots and contributions. Remove every bracketed placeholder.</li>
+<li>Define the High and Medium likelihood criteria and justify each rating.</li>
+<li>Do not treat the single Huntress case as corroboration of unrelated claims.</li>
+<li>Recheck the cutoff date and search for updates published after the listed sources.</li>
+</ul>
+</div></section>
+
+<section id="refs"><div class="wrap">
+<h2>References</h2>
+<ol class="refs">
+<li>CISA, FBI, HHS and partners. <i>#StopRansomware: Akira Ransomware</i>, AA24-109A (2024, updated 2025). <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a">cisa.gov</a></li>
+<li>CISA, FBI and partners. Akira advisory, updated 13 Nov 2025 (PDF). <a href="https://www.ic3.gov/CSA/2025/251113.pdf">ic3.gov</a></li>
+<li>CISA. <i>CISA and partners release advisory update on Akira ransomware</i> (13 Nov 2025). <a href="https://www.cisa.gov/news-events/alerts/2025/11/13/cisa-and-partners-release-advisory-update-akira-ransomware">cisa.gov</a></li>
+<li>CISA. <i>Ransomware alerts and tips</i>. <a href="https://www.cisa.gov/ransomware-alerts-and-tips">cisa.gov</a></li>
+<li>TechTarget HealthTech Security. <i>Akira ransomware poses imminent threat to critical infrastructure, CISA says</i>. <a href="https://www.techtarget.com/healthtechsecurity/news/366634469/Akira-ransomware-poses-imminent-threat-to-critical-infrastructure-CISA-says">techtarget.com</a></li>
+<li>IDTechWire. <i>Akira ransomware now among FBI’s top five threats as CISA updates joint advisory</i>. <a href="https://idtechwire.com/akira-ransomware-now-among-fbis-top-five-threats-as-cisa-updates-joint-advisory/">idtechwire.com</a></li>
+<li>MITRE. <i>ATT&amp;CK Enterprise Matrix</i>. <a href="https://attack.mitre.org/">attack.mitre.org</a></li>
+<li>MITRE. <i>Akira_v2, Software S1194</i>. <a href="https://attack.mitre.org/software/S1194">attack.mitre.org</a></li>
+<li>Huntress. <i>Akira Hits Safe Mode: Ransomware Rebooting Around EDR</i> (12 Aug 2026). <a href="https://www.huntress.com/blog/akira-hits-safe-mode-ransomware-rebooting-around-edr">huntress.com</a></li>
+<li>CISA. <i>Known Exploited Vulnerabilities Catalog</i>. <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">cisa.gov</a></li>
+<li>CISA. <i>#StopRansomware Guide</i>. <a href="https://www.cisa.gov/stopransomware">cisa.gov</a></li>
+</ol>
+</div></section>
+</main>
+<footer><div class="wrap">Compiled from public sources, accessed 27 November 2026. Verify each claim against its source before relying on it.</div></footer>
+
+<script>
+var stages=[
+["Initial access","Get in","Reported entry points include VPN services without MFA, valid stolen credentials, and exploitation of vulnerable edge devices.","Enforce phishing-resistant MFA. Patch internet-facing devices listed in CISA’s Known Exploited Vulnerabilities catalog.","Initial Access"],
+["Foothold","Stay in","Attackers create new accounts and use credential-dumping tools to gain higher privileges.","Alert on new admin accounts and on credential-dumping behavior. Tier admin accounts and limit local admin rights.","Persistence, Privilege Escalation, Credential Access"],
+["Movement","Spread","Network scanning, then remote desktop and remote-management tools to reach servers.","Segment the network. Alert on unapproved remote-access software and unusual internal logins.","Discovery, Lateral Movement"],
+["Evasion","Hide","Security tools are disabled or tampered with before the main attack. In one August 2026 incident reported by Huntress, an affiliate rebooted a host into Safe Mode with Networking to take EDR offline. Treat that as a single case, not proof of how often Akira does this.","Use tamper protection on EDR. Alert when security services stop or change, and on unexpected Safe Mode reboots.","Defense Evasion (mapping and version pending)"],
+["Exfiltration","Steal","Data is copied to attacker-controlled storage with file-transfer utilities before encryption.","Monitor and limit outbound transfers. Alert on bulk uploads and file-sync tools.","Exfiltration"],
+["Impact","Encrypt","Windows hosts and VMware ESXi virtual machines are encrypted. A ransom note appears and a leak is threatened.","Keep offline or immutable tested backups. Lock down hypervisor management. Rehearse the ransomware playbook.","Impact"]];
+var tabs=document.getElementById("tabs"),panel=document.getElementById("panel");
+function show(i){
+  var s=stages[i];
+  [].forEach.call(tabs.children,function(b,j){b.setAttribute("aria-selected",j===i)});
+  panel.innerHTML="<div><h3>What attackers do</h3>"+s[2]+"</div><div><h3>Where to stop them</h3>"+s[3]+"</div><div><h3>ATT&amp;CK tactic</h3>"+s[4]+"</div>";
+}
+stages.forEach(function(s,i){
+  var b=document.createElement("button");
+  b.setAttribute("role","tab");b.innerHTML=s[0]+"<small>"+s[1]+"</small>";
+  b.onclick=function(){show(i)};tabs.appendChild(b);
+});
+show(0);
+var recs=[
+[1,"Enforce MFA, preferably phishing-resistant, on VPN, remote access, email and admin accounts","Reduces risk from password-only remote access. Pair with patching, since MFA does not stop edge-device exploitation"],
+[1,"Patch known exploited vulnerabilities on edge devices, VPN, hypervisors and backup software within days (our proposed target; CISA sets no timeline)","Top action in the advisory; attackers favor known flaws"],
+[2,"Keep offline or immutable, tested backups with credentials separate from the domain","Preserves recovery and weakens extortion"],
+[2,"Harden ESXi: restrict the management network, disable unneeded services, monitor logins","Prevents one-step mass encryption"],
+[3,"Deploy EDR and alert on credential dumping, new admins, disabled security tools, unapproved remote tools","Catches behaviors that persist when indicators change"],
+[3,"Alert on bursts of failed VPN logins and on unexpected reboots into Safe Mode","Matches steps in one 2026 Huntress case. Single-incident evidence"],
+[3,"Monitor and limit outbound transfers; alert on bulk uploads","Detects theft before encryption"],
+[3,"Segment networks and apply least privilege with tiered admin accounts","Limits how far an intruder can spread"],
+[3,"Load current indicators from CISA’s STIX files into SIEM/EDR with expiry dates","Cheap detection of known infrastructure"],
+[3,"Write and rehearse a ransomware playbook covering legal, communications and law-enforcement reporting","Cuts decision time during an incident"]];
+var names={1:"Critical",2:"High",3:"Medium"},pc={1:"p1",2:"p2",3:"p3"},rec=document.getElementById("rec");
+function draw(f){
+  var h="<tr><th>Priority</th><th>Action</th><th>Why</th></tr>";
+  recs.forEach(function(r){if(f==="all"||String(r[0])===f)h+="<tr><td><span class='pill "+pc[r[0]]+"'>"+names[r[0]]+"</span></td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"});
+  rec.innerHTML=h;
+}
+draw("all");
+document.getElementById("filters").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  [].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b)});
+  draw(b.dataset.f);
+});
+</script>
+</body>
+</html>
